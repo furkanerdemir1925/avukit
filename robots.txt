@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Sitemap: https://furkanerdemir1925.github.io/avukit/sitemap.xml

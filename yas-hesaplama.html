@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="same-origin">
+<title>Yaş hesaplama | Avukit</title>
+<meta name="description" content="Doğum tarihinden olay günündeki yaşı yıl, ay ve gün olarak hesaplayın; 12, 15 ve 18 yaşın dolduğu günleri görün.">
+<meta property="og:title" content="Yaş hesaplama | Avukit">
+<meta property="og:description" content="Doğum tarihinden olay günündeki yaşı yıl, ay ve gün olarak hesaplayın; 12, 15 ve 18 yaşın dolduğu günleri görün.">
+<meta property="og:site_name" content="Avukit">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="https://furkanerdemir1925.github.io/avukit/yas-hesaplama.html">
+<link rel="canonical" href="https://furkanerdemir1925.github.io/avukit/yas-hesaplama.html">
+<link rel="icon" href="simge.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="simge-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..900&display=swap">
+<link rel="stylesheet" href="css/stil.css">
+<script src="js/tema.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Yaş hesaplama","description":"Doğum tarihinden olay günündeki yaşı yıl, ay ve gün olarak hesaplayın; 12, 15 ve 18 yaşın dolduğu günleri görün.","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"tr","isAccessibleForFree":true,"url":"https://furkanerdemir1925.github.io/avukit/yas-hesaplama.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Yaş hangi gün dolmuş sayılır?","acceptedAnswer":{"@type":"Answer","text":"Doğum gününün yıl dönümünde o yaş doldurulmuş olur."}}]}]}</script>
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<aside class="yan" id="yan">
+  <a class="marka" href="index.html"><img src="simge.svg" alt="" width="32" height="32">Avukit</a>
+  <button type="button" class="ara-dugme" data-ara><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><path d="M232.49,215.51,185,168a92.12,92.12,0,1,0-17,17l47.53,47.54a12,12,0,0,0,17-17ZM44,112a68,68,0,1,1,68,68A68.07,68.07,0,0,1,44,112Z"/></svg><span>Araç ara</span><kbd>Ctrl K</kbd></button>
+  <nav aria-label="Site menüsü"><a class="tekil" href="index.html"><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><path d="M222.14,105.85l-80-80a20,20,0,0,0-28.28,0l-80,80A19.86,19.86,0,0,0,28,120v96a12,12,0,0,0,12,12h64a12,12,0,0,0,12-12V164h24v52a12,12,0,0,0,12,12h64a12,12,0,0,0,12-12V120A19.86,19.86,0,0,0,222.14,105.85ZM204,204H164V152a12,12,0,0,0-12-12H104a12,12,0,0,0-12,12v52H52V121.65l76-76,76,76Z"/></svg>Ana sayfa</a><a class="tekil" href="oranlar.html"><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,196h-4V40a12,12,0,0,0-12-12H152a12,12,0,0,0-12,12V76H96A12,12,0,0,0,84,88v36H48a12,12,0,0,0-12,12v60H32a12,12,0,0,0,0,24H224a12,12,0,0,0,0-24ZM164,52h32V196H164Zm-56,48h32v96H108ZM60,148H84v48H60Z"/></svg>Güncel oranlar</a>
+    <p class="menu-ad">Araçlar</p>
+    <details data-kategori="dava">
+      <summary><span class="kare lila"><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><path d="M243.14,131.54l-32-80h0a12,12,0,0,0-13.73-7.25L140,57V40a12,12,0,0,0-24,0V62.37L53.4,76.29a12,12,0,0,0-8.54,7.25h0l0,0v0l-32,79.92A12,12,0,0,0,12,168c0,12.13,6.2,22.43,17.45,29A55,55,0,0,0,56,204a55,55,0,0,0,26.55-7C93.8,190.43,100,180.13,100,168a12,12,0,0,0-.86-4.46L72.38,96.65,116,87V204H104a12,12,0,0,0,0,24h48a12,12,0,0,0,0-24H140V81.63l40.42-9-23.56,58.9A12,12,0,0,0,156,136c0,12.13,6.2,22.43,17.45,29a53.78,53.78,0,0,0,53.1,0C237.8,158.43,244,148.13,244,136A12,12,0,0,0,243.14,131.54ZM56,180c-3.71,0-18-1.87-19.81-10.18L56,120.31l19.81,49.51C74,178.13,59.71,180,56,180Zm144-32c-3.71,0-18-1.87-19.81-10.18L200,88.31l19.81,49.51C218,146.13,203.71,148,200,148Z"/></svg></span><span>Dava ve süre</span><small>9</small><svg class="ikon ok" viewBox="0 0 256 256" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></summary>
+      <ul><li><a href="sure-hesaplama.html">Süre hesabı</a></li><li><a href="dava-harci-hesaplama.html">Dava harcı</a></li><li><a href="avukatlik-ucreti.html">Vekâlet ücreti</a></li><li><a href="istinaf-temyiz-siniri.html">İstinaf ve temyiz sınırı</a></li><li><a href="arabuluculuk-ucreti.html">Arabuluculuk ücreti</a></li><li><a href="kismen-kabul.html">Kısmen kabul</a></li><li><a href="islah-harci.html">Islah harcı</a></li><li><a href="zamanasimi-hesaplama.html">Alacak zamanaşımı</a></li><li><a href="tarih-hesaplama.html">Tarih hesabı</a></li></ul>
+    </details>
+    <details data-kategori="ceza">
+      <summary><span class="kare turuncu"><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><path d="M246.14,113.86l-16-16a20,20,0,0,0-23.06-3.75l-45.2-45.2a20,20,0,0,0-3.74-23.06l-16-16a20,20,0,0,0-28.28,0l-64,64a20,20,0,0,0,0,28.28l16,16a20,20,0,0,0,23,3.79L29.36,181.38a32,32,0,0,0,45.26,45.26L134,167.21a20,20,0,0,0,3.81,22.94l16,16a20,20,0,0,0,28.29,0l64-64a20,20,0,0,0,0-28.29ZM80,98.34,69.64,88,128,29.65,138.34,40ZM57.64,209.67a8,8,0,0,1-11.31-11.32l59.52-59.52,11.31,11.32Zm92.7-60.29-43.72-43.72,39-39,43.72,43.72Zm17.65,37L157.65,176,216,117.66,226.34,128Z"/></svg></span><span>Ceza ve infaz</span><small>4</small><svg class="ikon ok" viewBox="0 0 256 256" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></summary>
+      <ul><li><a href="infaz-hesaplama.html">İnfaz ve yatar</a></li><li><a href="ceza-artirim-indirim.html">Ceza artırım ve indirim</a></li><li><a href="ceza-zamanasimi.html">Ceza zamanaşımı</a></li><li><a href="adli-para-cezasi.html">Adli para cezası</a></li></ul>
+    </details>
+    <details data-kategori="is">
+      <summary><span class="kare yesil"><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><path d="M100,100a12,12,0,0,1,12-12h32a12,12,0,0,1,0,24H112A12,12,0,0,1,100,100ZM236,68V196a20,20,0,0,1-20,20H40a20,20,0,0,1-20-20V68A20,20,0,0,1,40,48H76V40a28,28,0,0,1,28-28h48a28,28,0,0,1,28,28v8h36A20,20,0,0,1,236,68ZM100,48h56V40a4,4,0,0,0-4-4H104a4,4,0,0,0-4,4ZM44,72v35.23A180.06,180.06,0,0,0,128,128a180,180,0,0,0,84-20.78V72ZM212,192V133.94A204.27,204.27,0,0,1,128,152a204.21,204.21,0,0,1-84-18.06V192Z"/></svg></span><span>İş hukuku</span><small>8</small><svg class="ikon ok" viewBox="0 0 256 256" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></summary>
+      <ul><li><a href="kidem-ihbar-tazminati.html">Kıdem ve ihbar</a></li><li><a href="fazla-mesai-ucreti.html">Fazla mesai</a></li><li><a href="yillik-izin.html">Yıllık izin</a></li><li><a href="ise-iade-tazminati.html">İşe iade</a></li><li><a href="issizlik-maasi.html">İşsizlik maaşı</a></li><li><a href="dogum-izni.html">Doğum izni</a></li><li><a href="rapor-parasi.html">Rapor parası</a></li><li><a href="brut-net-maas.html">Brüt ve net maaş</a></li></ul>
+    </details>
+    <details data-kategori="icra">
+      <summary><span class="kare mavi"><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><path d="M232.76,137.88A28.39,28.39,0,0,0,208.13,133L172,141.26c0-.42,0-.84,0-1.26a32,32,0,0,0-32-32H89.94a35.76,35.76,0,0,0-25.45,10.54L43,140H20A20,20,0,0,0,0,160v40a20,20,0,0,0,20,20H120a11.89,11.89,0,0,0,2.91-.36l64-16a11.4,11.4,0,0,0,1.79-.6l38.82-16.54c.23-.09.45-.19.67-.3a28.61,28.61,0,0,0,4.57-48.32ZM36,196H24V164H36Zm181.68-31.39-37.51,16L118.52,196H60V157l21.46-21.46A11.93,11.93,0,0,1,89.94,132H140a8,8,0,0,1,0,16H112a12,12,0,0,0,0,24h32a12.19,12.19,0,0,0,2.69-.3l67-15.41.47-.12a4.61,4.61,0,0,1,5.82,4.44A4.58,4.58,0,0,1,217.68,164.61ZM164,100a40.36,40.36,0,0,0,5.18-.34,40,40,0,1,0,29.67-59.32A40,40,0,1,0,164,100Zm40-36a16,16,0,1,1-16,16A16,16,0,0,1,204,64ZM164,44a16,16,0,0,1,12.94,6.58A39.9,39.9,0,0,0,164.2,76H164a16,16,0,0,1,0-32Z"/></svg></span><span>İcra ve alacak</span><small>5</small><svg class="ikon ok" viewBox="0 0 256 256" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></summary>
+      <ul><li><a href="icra-takibi-masrafi.html">İcra masrafı</a></li><li><a href="faiz-hesaplama.html">Faiz</a></li><li><a href="maas-haczi.html">Maaş haczi</a></li><li><a href="cek-ibraz-suresi.html">Çek ibraz süresi</a></li><li><a href="gecikme-zammi.html">Gecikme zammı</a></li></ul>
+    </details>
+    <details data-kategori="kira">
+      <summary><span class="kare pembe"><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><path d="M240,204H228V144a12,12,0,0,0,12.49-19.78L142.14,25.85a20,20,0,0,0-28.28,0L15.51,124.2A12,12,0,0,0,28,144v60H16a12,12,0,0,0,0,24H240a12,12,0,0,0,0-24ZM52,121.65l76-76,76,76V204H164V152a12,12,0,0,0-12-12H104a12,12,0,0,0-12,12v52H52ZM140,204H116V164h24Z"/></svg></span><span>Kira ve taşınmaz</span><small>5</small><svg class="ikon ok" viewBox="0 0 256 256" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></summary>
+      <ul><li><a href="kira-artisi.html">Kira artışı</a></li><li><a href="tahliye-suresi.html">Tahliye süreleri</a></li><li><a href="tapu-harci.html">Tapu harcı</a></li><li><a href="kira-geliri-vergisi.html">Kira geliri vergisi</a></li><li><a href="isyeri-kira-stopaji.html">İşyeri kira stopajı</a></li></ul>
+    </details>
+    <details data-kategori="miras">
+      <summary><span class="kare turkuaz"><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><path d="M160,116h48a20,20,0,0,0,20-20V48a20,20,0,0,0-20-20H160a20,20,0,0,0-20,20V60H128a28,28,0,0,0-28,28v28H76v-4A20,20,0,0,0,56,92H24A20,20,0,0,0,4,112v32a20,20,0,0,0,20,20H56a20,20,0,0,0,20-20v-4h24v28a28,28,0,0,0,28,28h12v12a20,20,0,0,0,20,20h48a20,20,0,0,0,20-20V160a20,20,0,0,0-20-20H160a20,20,0,0,0-20,20v12H128a4,4,0,0,1-4-4V88a4,4,0,0,1,4-4h12V96A20,20,0,0,0,160,116ZM52,140H28V116H52Zm112,24h40v40H164Zm0-112h40V92H164Z"/></svg></span><span>Aile ve miras</span><small>4</small><svg class="ikon ok" viewBox="0 0 256 256" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></summary>
+      <ul><li><a href="miras-payi.html">Miras payı</a></li><li><a href="veraset-intikal-vergisi.html">Veraset vergisi</a></li><li><a href="katilma-alacagi.html">Katılma alacağı</a></li><li><a href="nafaka-artisi.html">Nafaka artışı</a></li></ul>
+    </details>
+    <details data-kategori="belge" open>
+      <summary><span class="kare sari"><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><path d="M216.49,79.52l-56-56A12,12,0,0,0,152,20H56A20,20,0,0,0,36,40V216a20,20,0,0,0,20,20H200a20,20,0,0,0,20-20V88A12,12,0,0,0,216.49,79.52ZM160,57l23,23H160ZM60,212V44h76V92a12,12,0,0,0,12,12h48V212Zm112-80a12,12,0,0,1-12,12H96a12,12,0,0,1,0-24h64A12,12,0,0,1,172,132Zm0,40a12,12,0,0,1-12,12H96a12,12,0,0,1,0-24h64A12,12,0,0,1,172,172Z"/></svg></span><span>Belge ve büro</span><small>7</small><svg class="ikon ok" viewBox="0 0 256 256" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></summary>
+      <ul><li><a href="udf-acma.html">UDF aç</a></li><li><a href="tutari-yaziya-cevirme.html">Tutarı yazıya çevir</a></li><li><a href="serbest-meslek-makbuzu.html">Meslek makbuzu</a></li><li><a href="kdv-hesaplama.html">KDV ve tevkifat</a></li><li><a href="damga-vergisi.html">Damga vergisi</a></li><li><a href="yas-hesaplama.html" aria-current="page">Yaş hesabı</a></li><li><a href="tc-iban-dogrulama.html">T.C. ve IBAN kontrolü</a></li></ul>
+    </details></nav>
+</aside>
+<div class="perde" id="perde" hidden></div>
+<div class="govde">
+<header class="ust">
+  <button type="button" class="simge-dugme menu-ac" id="menu-ac" aria-label="Menüyü aç" aria-controls="yan" aria-expanded="false"><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128ZM40,76H216a12,12,0,0,0,0-24H40a12,12,0,0,0,0,24ZM216,180H40a12,12,0,0,0,0,24H216a12,12,0,0,0,0-24Z"/></svg></button>
+  <a class="marka" href="index.html"><img src="simge.svg" alt="" width="32" height="32">Avukit</a>
+  <p class="yol"><a href="index.html">Ana sayfa</a><i>/</i>Belge ve büro<i>/</i><b>Yaş hesabı</b></p>
+  <button type="button" class="simge-dugme ust-ara" data-ara aria-label="Araç ara"><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><path d="M232.49,215.51,185,168a92.12,92.12,0,1,0-17,17l47.53,47.54a12,12,0,0,0,17-17ZM44,112a68,68,0,1,1,68,68A68.07,68.07,0,0,1,44,112Z"/></svg></button>
+  <button type="button" class="simge-dugme" id="tema" aria-label="Koyu tema" aria-pressed="false"><svg class="ikon tema-ay" viewBox="0 0 256 256" aria-hidden="true"><path d="M236.37,139.4a12,12,0,0,0-12-3A84.07,84.07,0,0,1,119.6,31.59a12,12,0,0,0-15-15A108.86,108.86,0,0,0,49.69,55.07,108,108,0,0,0,136,228a107.09,107.09,0,0,0,64.93-21.69,108.86,108.86,0,0,0,38.44-54.94A12,12,0,0,0,236.37,139.4Zm-49.88,47.74A84,84,0,0,1,68.86,69.51,84.93,84.93,0,0,1,92.27,48.29Q92,52.13,92,56A108.12,108.12,0,0,0,200,164q3.87,0,7.71-.27A84.79,84.79,0,0,1,186.49,187.14Z"/></svg><svg class="ikon tema-gunes" viewBox="0 0 256 256" aria-hidden="true"><path d="M116,36V20a12,12,0,0,1,24,0V36a12,12,0,0,1-24,0Zm80,92a68,68,0,1,1-68-68A68.07,68.07,0,0,1,196,128Zm-24,0a44,44,0,1,0-44,44A44.05,44.05,0,0,0,172,128ZM51.51,68.49a12,12,0,1,0,17-17l-12-12a12,12,0,0,0-17,17Zm0,119-12,12a12,12,0,0,0,17,17l12-12a12,12,0,1,0-17-17ZM196,72a12,12,0,0,0,8.49-3.51l12-12a12,12,0,0,0-17-17l-12,12A12,12,0,0,0,196,72Zm8.49,115.51a12,12,0,0,0-17,17l12,12a12,12,0,0,0,17-17ZM48,128a12,12,0,0,0-12-12H20a12,12,0,0,0,0,24H36A12,12,0,0,0,48,128Zm80,80a12,12,0,0,0-12,12v16a12,12,0,0,0,24,0V220A12,12,0,0,0,128,208Zm108-92H220a12,12,0,0,0,0,24h16a12,12,0,0,0,0-24Z"/></svg></button>
+  
+</header>
+<main id="icerik">
+
+<div class="arac-bas" data-arac="yas-hesaplama"><span class="kare sari"><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><path d="M104,48c0-24,24-40,24-40s24,16,24,40a24,24,0,0,1-48,0ZM208,96H48a16,16,0,0,0-16,16v23.33c0,17.44,13.67,32.18,31.1,32.66A32,32,0,0,0,96,136a32,32,0,0,0,64,0,32,32,0,0,0,32.9,32c17.43-.48,31.1-15.22,31.1-32.66V112A16,16,0,0,0,208,96Z" opacity="0.2"/><path d="M232,112a24,24,0,0,0-24-24H136V79a32.06,32.06,0,0,0,24-31c0-28-26.44-45.91-27.56-46.66a8,8,0,0,0-8.88,0C122.44,2.09,96,20,96,48a32.06,32.06,0,0,0,24,31v9H48a24,24,0,0,0-24,24v23.33a40.84,40.84,0,0,0,8,24.24V200a24,24,0,0,0,24,24H200a24,24,0,0,0,24-24V159.57a40.84,40.84,0,0,0,8-24.24ZM112,48c0-13.57,10-24.46,16-29.79,6,5.33,16,16.22,16,29.79a16,16,0,0,1-32,0ZM40,112a8,8,0,0,1,8-8H208a8,8,0,0,1,8,8v23.33c0,13.25-10.46,24.31-23.32,24.66A24,24,0,0,1,168,136a8,8,0,0,0-16,0,24,24,0,0,1-48,0,8,8,0,0,0-16,0,24,24,0,0,1-24.68,24C50.46,159.64,40,148.58,40,135.33Zm160,96H56a8,8,0,0,1-8-8V172.56A38.77,38.77,0,0,0,62.88,176a39.69,39.69,0,0,0,29-11.31A40.36,40.36,0,0,0,96,160a40,40,0,0,0,64,0,40.36,40.36,0,0,0,4.13,4.67A39.67,39.67,0,0,0,192,176c.38,0,.76,0,1.14,0A38.77,38.77,0,0,0,208,172.56V200A8,8,0,0,1,200,208Z"/></svg></span><div><h1>Yaş hesaplama</h1><p>Suç, sözleşme veya dava günündeki yaşı ve yaş sınırlarının dolduğu günleri gösterir.</p></div></div>
+<div class="calisma">
+    <form class="panel" data-arac="yas-hesaplama" novalidate>
+      <h2>Bilgiler</h2>
+      <div class="alanlar"><div class="alan yarim" data-alan="dogum"><label for="dogum">Doğum tarihi</label><input id="dogum" name="dogum" type="date" min="1900-01-01" max="2100-12-31"></div><div class="alan yarim" data-alan="olay"><label for="olay">Hesap günü</label><input id="olay" name="olay" type="date" min="1900-01-01" max="2100-12-31" aria-describedby="olay-ipucu"><small id="olay-ipucu">Suç, sözleşme veya dava tarihi.</small></div></div>
+      <button type="reset" class="duz">Formu temizle</button>
+    </form>
+    <section class="panel dokum bos" id="dokum" aria-labelledby="dokum-baslik">
+      <h2 id="dokum-baslik">Hesap dökümü</h2>
+      <p class="yazdir-baslik">Yaş hesaplama</p>
+      <div class="dokum-govde" aria-live="polite"><p class="dokum-bos">Doğum tarihini yazın.</p></div>
+      <div class="dokum-islem" hidden><button type="button" id="kopyala">Dökümü kopyala</button><button type="button" id="yazdir">Yazdır</button><button type="button" id="kaydet" hidden>Kaydet</button></div>
+      <form class="kaydet-form" id="kaydet-form" hidden>
+        <label for="kayit-adi">Kaydın adı <i>isteğe bağlı</i></label>
+        <div><input id="kayit-adi" name="baslik" maxlength="80" autocomplete="off" placeholder="Örn. 2026/145 kıdem hesabı"><button type="submit">Hesabıma kaydet</button></div>
+        <p class="mesaj" role="status"></p>
+      </form>
+      <noscript><p>Hesaplama için tarayıcınızda JavaScript açık olmalı.</p></noscript>
+    </section>
+    
+</div>
+<div class="alt-bolum">
+<article class="metin"><h2>Yaş grupları</h2><table><thead><tr><th scope="col">Fiil sırasındaki yaş</th><th scope="col">Sonuç</th></tr></thead><tbody><tr><td>12 yaşını doldurmamış</td><td>Ceza sorumluluğu yok</td></tr><tr><td>12-15</td><td>Yetenek varsa indirimli ceza</td></tr><tr><td>15-18</td><td>İndirimli ceza</td></tr></tbody></table>
+<h2>Sık sorulanlar</h2><div class="sss"><details><summary><h3>Yaş hangi gün dolmuş sayılır?</h3><svg class="ikon ok" viewBox="0 0 256 256" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></summary><p>Doğum gününün yıl dönümünde o yaş doldurulmuş olur.</p></details></div>
+<p class="dayanak"><strong>Dayanak:</strong> 5237 sayılı TCK m. 6, 31; 4721 sayılı TMK m. 11; 5490 sayılı Kanun m. 39.</p></article>
+<aside class="ilgili"><h2>İlgili araçlar</h2><ul class="kartlar"><li><a href="tarih-hesaplama.html"><span class="kare lila"><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,48V88H40V48a8,8,0,0,1,8-8H208A8,8,0,0,1,216,48Z" opacity="0.2"/><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-68-76a12,12,0,1,1-12-12A12,12,0,0,1,140,132Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,132ZM96,172a12,12,0,1,1-12-12A12,12,0,0,1,96,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,140,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,172Z"/></svg></span><span><b>Tarih hesabı</b><small>İki tarih arası, gün ekleme ve iş günü</small></span><svg class="ikon ok" viewBox="0 0 256 256" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></a></li><li><a href="ceza-zamanasimi.html"><span class="kare turuncu"><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2"/><path d="M232,136.66A104.12,104.12,0,1,1,119.34,24,8,8,0,0,1,120.66,40,88.12,88.12,0,1,0,216,135.34,8,8,0,0,1,232,136.66ZM120,72v56a8,8,0,0,0,8,8h56a8,8,0,0,0,0-16H136V72a8,8,0,0,0-16,0Zm40-24a12,12,0,1,0-12-12A12,12,0,0,0,160,48Zm36,24a12,12,0,1,0-12-12A12,12,0,0,0,196,72Zm24,36a12,12,0,1,0-12-12A12,12,0,0,0,220,108Z"/></svg></span><span><b>Ceza zamanaşımı</b><small>TCK 66 ve 68 süreleri, kesilme dahil</small></span><svg class="ikon ok" viewBox="0 0 256 256" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></a></li><li><a href="ceza-artirim-indirim.html"><span class="kare turuncu"><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><path d="M176,48V208H80V48Z" opacity="0.2"/><path d="M117.66,170.34a8,8,0,0,1,0,11.32l-32,32a8,8,0,0,1-11.32,0l-32-32a8,8,0,0,1,11.32-11.32L72,188.69V48a8,8,0,0,1,16,0V188.69l18.34-18.35A8,8,0,0,1,117.66,170.34Zm96-96-32-32a8,8,0,0,0-11.32,0l-32,32a8,8,0,0,0,11.32,11.32L168,67.31V208a8,8,0,0,0,16,0V67.31l18.34,18.35a8,8,0,0,0,11.32-11.32Z"/></svg></span><span><b>Ceza artırım ve indirim</b><small>Temel cezadan sonuç cezaya adım adım</small></span><svg class="ikon ok" viewBox="0 0 256 256" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></a></li></ul></aside>
+</div>
+</main>
+<footer class="alt">
+  <p>Hesaplamalar bilgi amaçlıdır; işlem yapmadan önce sonucu dayanağıyla karşılaştırın.</p>
+  <p><a href="oranlar.html">Güncel oranlar</a><a href="yasal-uyari.html">Kullanım ve gizlilik</a></p>
+</footer>
+</div>
+<dialog class="arama" id="arama" aria-label="Araç ara">
+  <input id="arama-giris" type="search" placeholder="Örn. istinaf süresi, kıdem, udf" autocomplete="off" role="combobox" aria-label="Araç ara" aria-controls="arama-liste" aria-expanded="true">
+  <div class="arama-liste" id="arama-liste" role="listbox" aria-label="Araçlar"></div>
+</dialog>
+<script src="js/oranlar.js"></script>
+<script src="js/hesap.js"></script>
+<script src="js/sureler.js"></script>
+<script src="js/araclar.js"></script>
+<script src="js/araclar-ek.js"></script>
+<script src="js/araclar-ek2.js"></script>
+<script src="js/araclar-usul.js"></script>
+<script src="js/genel.js"></script>
+<script src="js/arayuz.js"></script>
+</body>
+</html>
