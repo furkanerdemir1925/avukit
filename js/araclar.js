@@ -27,7 +27,7 @@
   const ARACLAR = [
     {
       slug: 'kira-artisi', sekme: 'Kira artışı', baslik: 'Kira artışı hesaplama',
-      soru: 'Yenilenen dönemde yasal üst sınır',
+      soru: 'Kiranıza en fazla ne kadar zam yapılabilir',
       rakam: () => [yuzde(O.kira[guncelKira()]), `${ayAdi(guncelKira())} kira üst sınırı`],
       meta: 'Konut ve işyeri kirasında yasal artış üst sınırını TÜFE on iki aylık ortalamasına göre hesaplayın.',
       giris: 'Yenilenen dönemde istenebilecek en yüksek kirayı ve istenen tutarın sınırı aşıp aşmadığını gösterir.',
@@ -73,19 +73,19 @@
 
     {
       slug: 'kidem-ihbar-tazminati', sekme: 'Kıdem ve ihbar', baslik: 'Kıdem ve ihbar tazminatı hesaplama',
-      soru: 'Kıdem, ihbar ve izin alacağının net dökümü',
+      soru: 'İşten çıkınca elinize kaç para geçer',
       rakam: () => { const t = H.kidemTavani(bugun()); return [tl(t.tutar), t.eski ? `${tarih(O.kidemTavani.bitis)} gününe kadarki tavan` : 'yıl başına kıdem tavanı']; },
       meta: 'Kıdem tazminatı, ihbar tazminatı ve kullanılmayan yıllık izin ücretini brütten nete kalem kalem hesaplayın.',
       giris: 'Kıdem, ihbar ve kullanılmayan izin ücretini kesintileriyle birlikte gösterir.',
       alanlar: [
         { id: 'giris', ad: 'İşe giriş tarihi', tip: 'tarih', zorunlu: true, yarim: true },
         { id: 'cikis', ad: 'İşten çıkış tarihi', tip: 'tarih', zorunlu: true, varsayilan: bugun, yarim: true },
-        { id: 'neden', ad: 'Fesih nedeni', tip: 'secim', varsayilan: 'isveren', secenekler: [
-          ['isveren', 'İşveren feshi, haklı neden yok'],
-          ['hakli', 'İşçinin haklı nedenle feshi (İş K. m. 24)'],
+        { id: 'neden', ad: 'İşten nasıl ayrıldınız', tip: 'secim', varsayilan: 'isveren', secenekler: [
+          ['isveren', 'İşveren çıkardı'],
+          ['hakli', 'Haklı nedenle kendim ayrıldım (İş K. m. 24)'],
           ['ozel', 'Emeklilik, askerlik veya evlilik'],
-          ['istifa', 'İstifa, neden gösterilmemiş'],
-          ['kusur', 'İşverenin haklı nedenle feshi (İş K. m. 25/II)'],
+          ['istifa', 'Neden göstermeden istifa ettim'],
+          ['kusur', 'Kusurum nedeniyle çıkarıldım (İş K. m. 25/II)'],
           ['vefat', 'İşçinin ölümü'],
         ] },
         { id: 'tur', ad: 'Girilen ücret', tip: 'radyo', varsayilan: 'brut', secenekler: [['brut', 'Brüt'], ['net', 'Net (ele geçen)']] },
@@ -150,12 +150,12 @@
 
     {
       slug: 'icra-takibi-masrafi', sekme: 'İcra masrafı', baslik: 'İcra takibi masrafı hesaplama',
-      soru: 'Takip açılışı ve dosya kapak hesabı',
+      soru: 'Takip açma masrafı ve borcun son hâli',
       rakam: () => [tl(O.icra.basvurmaHarci), bugun() > O.icra.bitis ? `${O.icra.bitis.slice(0, 4)} başvurma harcı` : 'icra başvurma harcı'],
       meta: 'İcra takibi açılış masrafını, tahsil harcını, vekâlet ücretini ve borçlunun ödeyeceği toplamı hesaplayın.',
       giris: 'Takibi açarken yatırılacak masrafı ve dosya kapanırken borçlunun ödeyeceği toplamı ayrı ayrı gösterir.',
       alanlar: [
-        { id: 'taraf', ad: 'Temsil edilen taraf', tip: 'radyo', varsayilan: 'alacakli', secenekler: [['alacakli', 'Alacaklı'], ['borclu', 'Borçlu']] },
+        { id: 'taraf', ad: 'Hangi taraftasınız', tip: 'radyo', varsayilan: 'alacakli', secenekler: [['alacakli', 'Alacaklı'], ['borclu', 'Borçlu']] },
         { id: 'asil', ad: 'Asıl alacak', tip: 'para', zorunlu: true, ornek: '100.000' },
         { id: 'faiz', ad: 'Takip gününe kadar işlemiş faiz', tip: 'para', ipucu: '<a href="faiz-hesaplama.html">Faizi ayrıca hesaplayın</a>, sonucu buraya yazın.' },
         { id: 'tur', ad: 'Takip türü', tip: 'secim', varsayilan: 'ilamsiz', secenekler: [
@@ -212,7 +212,7 @@
 
     {
       slug: 'brut-net-maas', sekme: 'Brüt ve net maaş', baslik: 'Brütten nete, netten brüte maaş hesaplama',
-      soru: 'Net ücretten dava hesabına esas brüte',
+      soru: 'Elinize geçen maaş, ay ay',
       rakam: () => { const y = bordroYili(); return [tl(H.maas({ tutar: O.bordro.yillar[y].asgariBrut, yon: 'brut', yil: y }).aylar[0].net), `${y} net asgari ücret`]; },
       meta: 'Brüt maaşı nete, net maaşı brüte çevirin. On iki aylık SGK, gelir vergisi ve damga vergisi dökümü.',
       giris: 'Vergi dilimi yıl içinde değiştiği için on iki ayı ayrı ayrı hesaplar.',
@@ -259,7 +259,7 @@
 
     {
       slug: 'faiz-hesaplama', sekme: 'Faiz', baslik: 'Yasal faiz ve ticari faiz hesaplama',
-      soru: 'Kanuni, avans ve sözleşme faizi, dönem dönem',
+      soru: 'Alacağınıza bugüne kadar işleyen faiz',
       rakam: () => { const f = faizBugun('yasal'); return [yuzde(f.oran), f.tahmini ? 'yıllık kanuni faiz (tahmini)' : 'yıllık kanuni faiz']; },
       meta: 'Kanuni faiz, ticari temerrüt (avans) faizi ve sözleşme faizini dönem dönem hesaplayın.',
       giris: 'Oran değişikliklerini dönemlere böler ve her dönemin faizini ayrı yazar.',
@@ -305,7 +305,7 @@
 
     {
       slug: 'fazla-mesai-ucreti', sekme: 'Fazla mesai', baslik: 'Fazla mesai ücreti hesaplama',
-      soru: 'Mesai, hafta tatili ve bayram alacağı',
+      soru: 'Mesai, hafta tatili ve bayram ücretiniz',
       rakam: () => ['1,5 kat', 'saatlik mesai ücreti'],
       meta: 'Fazla mesai, hafta tatili ve bayram çalışması alacağını brüt ve net olarak hesaplayın.',
       giris: 'Fazla mesai, hafta tatili ve bayram çalışmasının karşılığını birlikte hesaplar.',
@@ -352,7 +352,7 @@
 
     {
       slug: 'avukatlik-ucreti', sekme: 'Vekâlet ücreti', baslik: 'Vekâlet ücreti hesaplama',
-      soru: 'AAÜT, nispi ve maktu ücret',
+      soru: 'Davayı kaybedenin ödeyeceği avukatlık ücreti',
       rakam: () => [yuzde(O.aaut.nispi[0][1] * 100), `ilk ${new Intl.NumberFormat('tr-TR').format(O.aaut.nispi[0][0])} TL için nispi oran`],
       meta: 'Avukatlık Asgari Ücret Tarifesine göre dava ve icra vekâlet ücretini hesaplayın.',
       giris: 'Karşı tarafa yükletilecek vekâlet ücretini Avukatlık Asgari Ücret Tarifesine göre hesaplar.',
@@ -398,5 +398,14 @@
   ];
 
   globalThis.ARACLAR = ARACLAR;
-  globalThis.BICIM = { tl, yuzde, tarih, ayAdi, bugun, sayi, satir };
+  /** "25.000,50", "25000.50" ve "25000" yazımlarını kabul eder. */
+  function sayiOku(m) {
+    m = m.replace(/[^\d.,]/g, '');
+    if (!m) return null;
+    if (m.includes(',')) m = m.replace(/\./g, '').replace(',', '.');
+    else if (/^\d{1,3}(\.\d{3})+$/.test(m)) m = m.replace(/\./g, '');
+    const n = Number(m);
+    return Number.isFinite(n) ? n : null;
+  }
+  globalThis.BICIM = { sayiOku, tl, yuzde, tarih, ayAdi, bugun, sayi, satir };
 })();

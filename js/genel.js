@@ -26,9 +26,9 @@
       if (!goster) return;
       const r = ara(giris.value);
       liste.replaceChildren(...(r.length ? r.map((a, i) => {
-        const l = document.createElement('a'), b = document.createElement('b'), s = document.createElement('span');
+        const l = document.createElement('a'), b = document.createElement('b'), s = document.createElement('span'), k = document.createElement('small');
         l.href = `${a.slug}.html`; l.id = `${liste.id}-${i}`; l.className = a.kategori.renk; l.tabIndex = -1; l.setAttribute('role', 'option');
-        b.textContent = a.baslik; s.textContent = a.soru; l.append(b, s); return l;
+        b.textContent = a.baslik; s.textContent = a.soru; k.textContent = a.kategori.ad; l.append(b, s, k); return l;
       }) : [Object.assign(document.createElement('p'), { textContent: `"${giris.value.trim()}" ile eşleşen araç yok. Daha kısa bir sözcük deneyin.` })]));
       sec(r.length ? 0 : -1);
     };
@@ -43,31 +43,22 @@
   }
   const pencere = document.getElementById('arama'), giris = document.getElementById('arama-giris');
   const ciz = baglan(giris, document.getElementById('arama-liste'), true);
-  const ac = () => { document.getElementById('yan').classList.remove('acik'); document.getElementById('perde').hidden = true; giris.value = ''; ciz(); pencere.showModal(); giris.focus(); };
+  const acilirlar = [...document.querySelectorAll('.acilir')], kapat = () => acilirlar.forEach((d) => { d.open = false; });
+  const ac = () => { document.getElementById('yan').classList.remove('acik'); document.getElementById('perde').hidden = true; kapat(); giris.value = ''; ciz(); pencere.showModal(); giris.focus(); };
   document.querySelectorAll('[data-ara]').forEach((b) => b.addEventListener('click', ac));
-  if (/Mac|iPhone|iPad/.test(navigator.platform)) document.querySelector('.ara-dugme kbd').textContent = '⌘K';
   pencere.addEventListener('click', (e) => { if (e.target === pencere) pencere.close(); });
+  document.getElementById('arama-kapat').addEventListener('click', () => pencere.close());
   const evGiris = document.getElementById('ev-giris');
-  if (evGiris) baglan(evGiris, document.getElementById('ev-liste'), false);
+  if (evGiris) {
+    baglan(evGiris, document.getElementById('ev-liste'), false);
+    // Ara düğmesi ilk sonuca götürür; kutu boşsa yazmaya çağırır
+    document.getElementById('ev-dugme').addEventListener('click', () => { const h = document.querySelector('#ev-liste a'); if (h && evGiris.value.trim()) location.href = h.href; else evGiris.focus(); });
+  }
   document.addEventListener('keydown', (e) => {
     const yaziyor = e.target.closest?.('input, select, textarea, [contenteditable]');
-    if ((e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !yaziyor)) { e.preventDefault(); if (!pencere.open) ac(); }
+    if (e.key === '/' && !yaziyor) { e.preventDefault(); if (!pencere.open) ac(); }
   });
 
-  // --- Son açılan araçlar ----------------------------------------------------
-  const slug = document.querySelector('.arac-bas[data-arac]')?.dataset.arac;
-  if (slug) yaz('son', [slug, ...oku('son').filter((s) => s !== slug)].slice(0, 6));
-  const kisayol = document.getElementById('kisayollar');
-  if (kisayol) {
-    const son = oku('son').slice(0, 4);
-    if (son.length) {
-      const b = document.createElement('h2'), k = document.createElement('p'), d = document.createElement('div');
-      b.textContent = 'Son açılanlar';
-      son.forEach((s) => { const a = ARACLAR.find((x) => x.slug === s), e = document.createElement('a'); e.href = `${s}.html`; e.textContent = a.sekme; k.append(e); });
-      d.append(b, k); kisayol.append(d);
-    }
-    kisayol.hidden = !kisayol.children.length;
-  }
   // Menü başlıkları: açık bırakılanlar sonraki sayfada da açık kalır
   const basliklar = [...document.querySelectorAll('.yan details')];
   let acik = [];
@@ -114,4 +105,15 @@
   menuAc.addEventListener('click', () => menu(true));
   perde.addEventListener('click', () => menu(false));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && yan.classList.contains('acik')) { menu(false); menuAc.focus(); } });
+  // Üst menü listeleri: biri açılınca öteki kapanır; dışına basınca ya da Esc ile hepsi kapanır
+  acilirlar.forEach((d) => d.addEventListener('toggle', () => { if (d.open) acilirlar.forEach((x) => { if (x !== d) x.open = false; }); }));
+  document.addEventListener('click', (e) => { if (!e.target.closest('.acilir')) kapat(); });
+  document.addEventListener('keydown', (e) => { const d = acilirlar.find((x) => x.open); if (e.key === 'Escape' && d) { d.open = false; d.querySelector('summary').focus(); } });
+  // Rehberden gelen bağlantı bir soruyu gösteriyorsa cevabını aç
+  const soruAc = () => {
+    const h = location.hash.slice(1), d = h && document.getElementById(h), y = d?.closest?.('.yaprak');
+    if (y) { const r = y.closest('.dosya').querySelectorAll('.sekmeler input')[[...y.parentNode.children].indexOf(y)]; if (r) r.checked = true; if (d.tagName !== 'DETAILS') y.closest('.dosya').scrollIntoView(); }
+    if (d?.tagName === 'DETAILS') { d.open = true; d.scrollIntoView({ block: 'center' }); }
+  };
+  addEventListener('hashchange', soruAc); soruAc();
 })();

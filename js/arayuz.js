@@ -1,6 +1,6 @@
 /* Formu okur, hesabı çalıştırır, dökümü yazar. */
 (function () {
-  const { tl } = globalThis.BICIM;
+  const { tl, sayiOku } = globalThis.BICIM;
   const yazT = (x) => (typeof x === 'number' ? tl(x) : x);
   const al = (x) => (typeof x === 'function' ? x() : x);
 
@@ -9,15 +9,6 @@
   const arac = globalThis.ARACLAR.find((t) => t.slug === form.dataset.arac);
   const kagit = document.getElementById('dokum');
 
-  /** "25.000,50", "25000.50" ve "25000" yazımlarını kabul eder. */
-  function sayiOku(m) {
-    m = m.replace(/[^\d.,]/g, '');
-    if (!m) return null;
-    if (m.includes(',')) m = m.replace(/\./g, '').replace(',', '.');
-    else if (/^\d{1,3}(\.\d{3})+$/.test(m)) m = m.replace(/\./g, '');
-    const n = Number(m);
-    return Number.isFinite(n) ? n : null;
-  }
   const bicimle = (n) => new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2 }).format(n);
 
   function oku() {
@@ -55,10 +46,20 @@
     if (r.ustbilgi) bas.append(e('small', '', r.ustbilgi));
     if (r.damga) bas.append(e('em', 'kase', r.damga));
     govde.append(bas);
+    // Zaman çizelgesi: tarihleri sırayla gösterir (örn. infazda kurumdan ayrılma ve salıverilme günleri)
+    if (r.zaman?.length) {
+      const ol = e('ol', 'zaman');
+      ol.append(...r.zaman.map((z) => { const li = e('li', z.ana ? 'ana' : ''); li.append(e('span', '', z.ad), e('b', '', z.deger)); if (z.alt) li.append(e('small', '', z.alt)); return li; }));
+      govde.append(ol);
+    }
     for (const b of r.bolumler) {
       const s = e('section');
       if (b.baslik) s.append(e('h3', '', b.baslik));
       const dl = e('dl'); dl.append(...b.satirlar.map(satirYaz)); s.append(dl); govde.append(s);
+    }
+    if (r.adimlar?.length) {
+      const sec = e('section'); sec.append(e('h3', '', 'Hesap adım adım'));
+      const ol = e('ol', 'adimlar'); ol.append(...r.adimlar.map((n) => e('li', '', n))); sec.append(ol); govde.append(sec);
     }
     if (r.notlar?.length) { const ul = e('ul', 'notlar'); ul.append(...r.notlar.map((n) => e('li', '', n))); govde.append(ul); }
 
@@ -107,7 +108,7 @@
   document.getElementById('kopyala').addEventListener('click', async (o) => {
     const b = o.currentTarget;
     const satirlar = [arac.baslik, ''];
-    kagit.querySelectorAll('.sonuc, .dokum-govde h3, .satir, .notlar li').forEach((n) => {
+    kagit.querySelectorAll('.sonuc, .zaman li, .dokum-govde h3, .satir, .adimlar li, .notlar li').forEach((n) => {
       if (n.matches('.sonuc')) satirlar.push(`${n.children[0].textContent}: ${n.children[1].textContent}`);
       else if (n.matches('h3')) satirlar.push('', n.textContent);
       else if (n.matches('.satir')) satirlar.push(`${n.querySelector('dt').firstChild.textContent}: ${n.querySelector('dd').textContent}`);

@@ -1,31 +1,21 @@
-/* Ana sayfa: hızlı süre hesabı ve araç başlığı süzgeci. */
+/* Ana sayfa: hızlı tazminat hesabı. */
 (function () {
-  const H = globalThis.HESAP, S = globalThis.SURELER, { bugun } = globalThis.BICIM;
-  const islem = document.getElementById('hizli-islem'), tarih = document.getElementById('hizli-tarih');
-  const [sonuc, gun, kalan, not] = ['sonuc', 'gun', 'kalan', 'not'].map((k) => document.getElementById(`hizli-${k}`));
-  const yaz = (iso, sec) => new Intl.DateTimeFormat('tr-TR', { ...sec, timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
+  const { bugun, tl, sayi, sayiOku } = globalThis.BICIM, arac = globalThis.ARACLAR.find((a) => a.slug === 'kidem-ihbar-tazminati');
+  const [neden, giris, ucret, sonuc, tutar, sure, not] = ['neden', 'giris', 'ucret', 'sonuc', 'tutar', 'sure', 'not'].map((k) => document.getElementById(`hizli-${k}`));
+  const satirlar = document.getElementById('hizli-satirlar');
+  const satir = ([ad, deger]) => { const d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = ad; dd.textContent = deger; d.append(dt, dd); return d; };
+  function yaz(metin, para = '', calisma = '', kalemler = []) { sonuc.classList.toggle('bos', !para); tutar.textContent = para; sure.textContent = calisma; not.textContent = metin; satirlar.replaceChildren(...kalemler.map(satir)); }
+  // Hesap ayrıntılı araçla aynı fonksiyondan geçer; burada yalnız üç bilgi sorulur
   function hesapla() {
-    const i = S.bul(islem.value);
-    sonuc.classList.toggle('bos', !tarih.value);
-    if (!tarih.value) { gun.textContent = kalan.textContent = ''; not.textContent = 'Tebliğ tarihini seçin.'; return; }
-    const r = H.sonGun({ teblig: tarih.value, miktar: i.miktar, birim: i.birim, kural: i.kural });
-    const uzadi = r.adimlar.some(([ad]) => ad.endsWith('uzatması')), fark = H.tarihFarki(bugun(), r.son).gun;
-    gun.textContent = `${yaz(r.son, { day: 'numeric', month: 'long', year: 'numeric' })}, ${yaz(r.son, { weekday: 'long' })}`;
-    kalan.textContent = r.son < bugun() ? `${fark} gün önce doldu` : fark ? `${fark} gün var` : 'Bugün son gün';
-    not.textContent = `${i.miktar} ${i.birim}, ${i.madde}${uzadi ? ', adli tatille uzadı' : ''}.`;
+    const maas = sayiOku(ucret.value);
+    if (!giris.value || !maas) { yaz('İşe giriş tarihinizi ve maaşınızı yazın, tutar burada çıksın.'); return; }
+    const r = arac.hesapla({ giris: giris.value, cikis: bugun(), neden: neden.value, tur: 'net', ucret: maas, yanHak: null, izin: null, ihbarKullandi: false });
+    if (r.hata) { yaz(giris.value > bugun() ? 'İşe giriş tarihi bugünden sonra olamaz.' : r.hata); return; }
+    if (!r.sonuc[1]) { yaz(neden.value === 'istifa' ? 'Neden göstermeden istifada tazminat çıkmaz. Ödenmeyen maaş veya mesai gibi bir nedeniniz varsa "Haklı nedenle ayrıldım" seçeneğiyle deneyin.' : 'Aynı işyerinde bir yıl dolmadan kıdem tazminatı çıkmaz.'); return; }
+    yaz('', tl(r.sonuc[1]), '', [['Hizmet süresi', r.ustbilgi.replace('Hizmet süresi: ', '')], ...r.bolumler.map((b) => [`Net ${b.baslik.toLocaleLowerCase('tr')}`, tl(b.satirlar.at(-1).tutar)])]);
   }
-  tarih.value = bugun();
-  islem.addEventListener('change', hesapla); tarih.addEventListener('input', hesapla);
+  for (const e of [neden, giris, ucret]) { e.addEventListener('input', hesapla); e.addEventListener('change', hesapla); }
+  ucret.addEventListener('blur', () => { const n = sayiOku(ucret.value); ucret.value = n === null ? '' : sayi.format(n); });
   document.getElementById('hizli').addEventListener('submit', (e) => e.preventDefault());
   hesapla();
-
-  // Başlık süzgeci: seçilen başlığın kutuları kalır, "Tümü" hepsini geri getirir
-  const suzgec = document.getElementById('suzgec'), gruplar = [...document.querySelectorAll('.grup[data-k]')];
-  suzgec.hidden = false;
-  suzgec.addEventListener('click', (e) => {
-    const d = e.target.closest('button');
-    if (!d) return;
-    suzgec.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === d));
-    gruplar.forEach((g) => { g.hidden = Boolean(d.dataset.k) && g.dataset.k !== d.dataset.k; });
-  });
 })();

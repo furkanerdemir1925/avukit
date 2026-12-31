@@ -92,27 +92,6 @@
   }
   const kesirYaz = (k) => (k.p === k.q ? 'tamamı' : `${k.p}/${k.q}`);
 
-  // --- Numara doğrulama ------------------------------------------------------------
-  const BANKA = { '00010': 'Ziraat Bankası', '00012': 'Halkbank', '00015': 'VakıfBank', '00032': 'TEB', '00046': 'Akbank', '00059': 'Şekerbank', '00062': 'Garanti BBVA', '00064': 'İş Bankası', '00067': 'Yapı Kredi', '00099': 'ING', '00103': 'Fibabanka', '00111': 'QNB', '00123': 'HSBC', '00124': 'Alternatif Bank', '00134': 'DenizBank', '00135': 'Anadolubank', '00203': 'Albaraka Türk', '00205': 'Kuveyt Türk', '00206': 'Türkiye Finans', '00209': 'Ziraat Katılım', '00210': 'Vakıf Katılım' };
-  function numara(metin) {
-    const m = metin.toUpperCase().replace(/[\s.-]/g, '');
-    if (/^TR/.test(m)) {
-      const gecerli = /^TR\d{24}$/.test(m) && [...`${m.slice(4)}2927${m.slice(2, 4)}`].reduce((k, r) => (k * 10 + Number(r)) % 97, 0) === 1;
-      return { tur: 'IBAN', gecerli, ek: gecerli ? BANKA[m.slice(4, 9)] : m.length !== 26 ? `26 karakter olmalı, ${m.length} karakter yazıldı` : null };
-    }
-    const d = [...m].map(Number);
-    if (/^\d{11}$/.test(m)) {
-      const tek = d[0] + d[2] + d[4] + d[6] + d[8], cift = d[1] + d[3] + d[5] + d[7];
-      return { tur: 'T.C. kimlik numarası', gecerli: d[0] !== 0 && (((tek * 7 - cift) % 10) + 10) % 10 === d[9] && d.slice(0, 10).reduce((a, b) => a + b) % 10 === d[10] };
-    }
-    if (/^\d{10}$/.test(m)) {
-      let t = 0;
-      for (let i = 0; i < 9; i++) { const x = (d[i] + 9 - i) % 10; t += x === 9 ? 9 : (x * 2 ** (9 - i)) % 9; }
-      return { tur: 'Vergi kimlik numarası', gecerli: (10 - (t % 10)) % 10 === d[9] };
-    }
-    return null;
-  }
-
   // --- Zamanaşımı türleri: [id, ad, yıl, başlangıç, uzun süre, uzun sürenin başlangıcı, madde] ---
   const ZAMAN = [
     { grup: 'Alacak', l: [['genel', 'Genel alacak', 10, 'Alacağın muaccel olduğu gün', 0, '', 'TBK m. 146'], ['kira', 'Kira bedeli ve diğer dönemsel edimler', 5, 'Ödeme günü', 0, '', 'TBK m. 147'], ['vekalet', 'Vekâlet ve komisyon sözleşmesinden alacak', 5, 'Alacağın muaccel olduğu gün', 0, '', 'TBK m. 147'], ['zengin', 'Sebepsiz zenginleşme', 2, 'Geri isteme hakkının öğrenildiği gün', 10, 'Zenginleşmenin gerçekleştiği gün', 'TBK m. 82'], ['ilam', 'İlama bağlı alacağın takibi', 10, 'Son işlem günü', 0, '', 'İİK m. 39']] },
@@ -136,7 +115,7 @@
   const adimSecenek = [['', 'Yok'], { grup: 'İndirim', secenekler: KESIRLER.map(([a, p, q]) => [`-${p}/${q}`, `${a} indir`]) }, { grup: 'Artırım', secenekler: [...KESIRLER.map(([a, p, q]) => [`+${p}/${q}`, `${a} artır`]), ['+1/1', '1 kat artır']] }];
   const sinirYili = (iso) => (O.sinirlar[yilOf(iso)] ? yilOf(iso) : null);
 
-  globalThis.EK_HESAP = { infaz, miras, numara, dilimle, sayiYaz, isGunune, tamMi, sureYaz };
+  globalThis.EK_HESAP = { infaz, miras, dilimle, sayiYaz, isGunune, tamMi, sureYaz };
 
   globalThis.ARACLAR.push(
     {
@@ -240,7 +219,7 @@
     {
       slug: 'infaz-hesaplama', sekme: 'İnfaz ve yatar', baslik: 'İnfaz ve yatar hesaplama', soru: 'Koşullu salıverilme ve denetimli serbestlik',
       anahtar: 'yatar hesaplama koşullu salıverilme denetimli serbestlik infaz şartlı tahliye müddetname tekerrür 11. yargı paketi', meta: 'Süreli hapis cezasında koşullu salıverilme oranını, denetimli serbestliği ve kurumda geçecek süreyi 5275 sayılı Kanunun güncel metnine göre hesaplayın.',
-      giris: 'Süreli hapis cezasında kurumda geçecek süreyi ve koşullu salıverilme gününü tahmin eder.',
+      giris: 'Süreli hapis cezasında kurumda geçecek süreyi, denetimli serbestliğe ayrılma ve koşullu salıverilme günlerini tahmin eder.',
       alanlar: [
         { id: 'yil', ad: 'Ceza, yıl', tip: 'sayi', birim: 'yıl', varsayilan: 5 }, { id: 'ay', ad: 'Ay', tip: 'sayi', birim: 'ay', yarim: true, varsayilan: 0 }, { id: 'gun', ad: 'Gün', tip: 'sayi', birim: 'gün', yarim: true, varsayilan: 0 },
         { id: 'suc', ad: 'Suç', tip: 'secim', varsayilan: 'genel', secenekler: SUCLAR.map(([k, ad]) => [k, ad]) },
@@ -261,11 +240,33 @@
         if (r.enAz) notlar.push('4 Haziran 2025 ve sonrasında işlenen suçta, koşullu salıverilmeye kadar geçecek sürenin en az onda biri kurumda geçer; bu süre beş günden az olamaz.');
         if (v.tekerrur === 'ilk') notlar.push('İlk tekerrürde eklenen süre, tekerrüre esas alınan cezanın en ağırından fazla olamaz (m. 108/2). Bu sınır hesaba katılmadı.');
         notlar.push('Çocuk hükümlüler, müebbet hapis, birden fazla cezanın toplanması ve disiplin cezaları kapsam dışıdır.');
-        return { sonuc: ['Kurumda geçecek süre', r.kalanKurum ? gunYaz(r.kalanKurum) : 'Yok, süre mahsupla doluyor'], uzun: true, damga: 'Tahmini', ustbilgi: `Koşullu salıverilme oranı ${ORAN_AD[r.oran]}, denetimli serbestlik en çok ${r.dsYil} yıl`, bolumler: [
-          { baslik: 'Süreler', satirlar: [satir('Toplam ceza', gunYaz(r.toplam)), satir('Koşullu salıverilmeye kadar', gunYaz(r.kosullu)), satir('Denetimli serbestlikte', gunYaz(r.kosullu - r.kurum)), satir('Mahsup', `${sayiYaz(r.mahsup)} gün`), satir('Kurumda kalacak süre', gunYaz(r.kalanKurum), 'ara')] },
-          { baslik: 'Tahmini günler', satirlar: [satir('Denetimli serbestliğe ayrılma', gunu(r.kalanKurum)), satir('Koşullu salıverilme', gunu(r.kalanKosullu)), satir('Cezanın tamamının bittiği gün', gunu(r.kalanTam))] }], notlar };
+        const adimlar = [
+          `Toplam ceza: ${gunYaz(r.toplam)}, yani ${sayiYaz(r.toplam)} gün.`,
+          `Koşullu salıverilme oranı ${ORAN_AD[r.oran]}: cezanın ${sayiYaz(r.kosullu)} günü bu oranla infaz edilir.`,
+          `Bu ${sayiYaz(r.kosullu)} günün denetimli serbestlikte geçebilecek kısmı (en çok ${r.dsYil} yıl) ayrılır; kurumda geçecek süre ${sayiYaz(r.kurum)} gün kalır.`,
+          ...(r.mahsup ? [`Gözaltı ve tutuklulukta geçen ${sayiYaz(r.mahsup)} gün düşülür; kurumda kalacak süre ${sayiYaz(r.kalanKurum)} gün olur.`] : []),
+        ];
+        const zaman = [
+          { ad: 'İnfazın başladığı gün', deger: tarih(v.giris) },
+          { ad: 'Denetimli serbestliğe ayrılma', deger: gunu(r.kalanKurum), alt: r.kalanKurum ? `Kurumda ${gunYaz(r.kalanKurum)}` : 'Kurumda geçecek süre mahsupla doluyor', ana: true },
+          { ad: 'Koşullu salıverilme', deger: gunu(r.kalanKosullu), alt: `Denetimli serbestlikte ${gunYaz(r.kosullu - r.kurum)}` },
+          { ad: 'Cezanın tamamının bittiği gün', deger: gunu(r.kalanTam) },
+        ];
+        return { sonuc: ['Kurumda geçecek süre', r.kalanKurum ? gunYaz(r.kalanKurum) : 'Yok, süre mahsupla doluyor'], uzun: true, damga: 'Tahmini', ustbilgi: `Koşullu salıverilme oranı ${ORAN_AD[r.oran]}, denetimli serbestlik en çok ${r.dsYil} yıl`, zaman, adimlar, bolumler: [
+          { baslik: 'Süreler', satirlar: [satir('Toplam ceza', gunYaz(r.toplam)), satir('Koşullu salıverilmeye kadar', gunYaz(r.kosullu)), satir('Denetimli serbestlikte', gunYaz(r.kosullu - r.kurum)), satir('Mahsup', `${sayiYaz(r.mahsup)} gün`), satir('Kurumda kalacak süre', gunYaz(r.kalanKurum), 'ara')] }], notlar };
       },
-      anlatim: () => `<h2>Koşullu salıverilme oranları</h2><table><thead><tr><th scope="col">Suç</th><th scope="col">Oran</th></tr></thead><tbody>${SUCLAR.map(([, ad, o]) => `<tr><td>${ad}</td><td>${ORAN_AD[o]}</td></tr>`).join('')}</tbody></table><p>İlk kez mükerrir olanlarda oran en az 2/3, ikinci kez mükerrir olanlarda en az 3/4 uygulanır.</p><h2>Denetimli serbestlik</h2><p>Kural olarak koşullu salıverilmeye bir yıl kala başlar. 0-6 yaşında çocuğu olan kadınlarda iki, hayatını yalnız sürdüremeyen hasta, engelli ve yaşlılarda üç yıldır. Suç tarihi 30 Mart 2020 veya 31 Temmuz 2023 öncesindeyse kanundaki istisnalar dışında süre uzar.</p>`,
+      anlatim: () => {
+        const o = { yil: 5, ay: 0, gun: 0, suc: 'genel', sucTarihi: '2025-09-01', giris: '2026-01-05', tekerrur: 'yok', mahsup: 0, durum: 'yok' }, r = infaz(o);
+        return `<h2>Hesap nasıl yapılır</h2>
+<ol class="sirali"><li>Ceza güne çevrilir. Yıl 365, ay 30 gün sayılır.</li><li>Suçun türüne ve tekerrüre göre koşullu salıverilme oranı bulunur; cezanın bu oran kadarı infaz edilir.</li><li>Bu sürenin son kısmı denetimli serbestlikte geçebilir. Kalan süre kurumda geçer.</li><li>Gözaltında ve tutuklulukta geçen günler kurumda geçecek süreden düşülür.</li></ol>
+<div class="ornek"><b>Örnek</b><p>${tarih(o.sucTarihi)} tarihinde işlenen, yukarıdaki listenin dışında kalan bir suçtan ${gunYaz(r.toplam)} hapis cezası. Oran ${ORAN_AD[r.oran]} olduğundan koşullu salıverilmeye kadar ${gunYaz(r.kosullu)} geçmesi gerekir. Denetimli serbestlik en çok ${r.dsYil} yıl olduğundan kurumda geçecek süre ${gunYaz(r.kurum)} olur. İnfaz ${tarih(o.giris)} günü başlarsa denetimli serbestliğe ayrılma günü ${tarih(H.tarihEkle(o.giris, r.kalanKurum, 'gün'))} olarak hesaplanır.</p></div>
+<h2>Koşullu salıverilme oranları</h2><table><thead><tr><th scope="col">Suç</th><th scope="col">Oran</th></tr></thead><tbody>${SUCLAR.map(([, ad, x]) => `<tr><td>${ad}</td><td>${ORAN_AD[x]}</td></tr>`).join('')}</tbody></table><p>İlk kez mükerrir olanlarda oran en az 2/3, ikinci kez mükerrir olanlarda en az 3/4 uygulanır.</p>
+<h2>Denetimli serbestlik</h2><p>Cezanın son kısmının kurum dışında, denetim altında geçirilmesidir. Kural olarak koşullu salıverilmeye bir yıl kala başlar. 0-6 yaşında çocuğu olan kadınlarda iki, hayatını yalnız sürdüremeyen hasta, engelli ve yaşlılarda üç yıldır. Suç tarihi 30 Mart 2020 veya 31 Temmuz 2023 öncesindeyse kanundaki istisnalar dışında süre uzar.</p><p>4 Haziran 2025 ve sonrasında işlenen suçlarda, koşullu salıverilmeye kadar geçecek sürenin en az onda biri kurumda geçirilir; bu süre beş günden az olamaz.</p>
+<h2>İstisnalar ve önemli notlar</h2>
+<ul class="duz"><li>Sonuç tahminidir. Kesin günler infaz savcılığının düzenlediği müddetnamede yazar.</li><li>Koşullu salıverilme için iyi hâl, denetimli serbestlik için talep gerekir; karar infaz hâkimine aittir. Açık kuruma ayrılma şartları ayrıca aranır.</li><li>İlk tekerrürde eklenen süre, tekerrüre esas alınan cezanın en ağırından fazla olamaz (m. 108/2). Araç bu sınırı hesaba katmaz.</li><li>Çocuk hükümlüler, müebbet hapis, birden fazla cezanın toplanması ve disiplin cezaları kapsam dışıdır.</li></ul>
+<h2>İlgili mevzuat</h2>
+<table class="duz-tablo"><thead><tr><th scope="col">Madde</th><th scope="col">Konu</th></tr></thead><tbody><tr><td>5275 sayılı Kanun m. 107</td><td>Koşullu salıverilme ve oranları</td></tr><tr><td>5275 sayılı Kanun m. 105/A</td><td>Denetimli serbestlik</td></tr><tr><td>5275 sayılı Kanun m. 108</td><td>Mükerrirlere özgü infaz</td></tr><tr><td>5275 sayılı Kanun geçici m. 6, 9, 10, 11</td><td>Suç tarihine bağlı geçiş hükümleri</td></tr><tr><td>3713 sayılı Kanun m. 17</td><td>Terör suçlarında koşullu salıverilme</td></tr><tr><td>5237 sayılı TCK m. 63</td><td>Gözaltı ve tutukluluğun mahsubu</td></tr></tbody></table>`;
+      },
       sss: [['Denetimli serbestlikten sonra en az kaç gün yatılır?', '4 Haziran 2025 ve sonrasında işlenen suçlarda, koşullu salıverilmeye kadar geçirilmesi gereken sürenin en az onda biri kurumda geçirilir. Bu süre beş günden az olamaz.'], ['Tutuklulukta geçen süre düşer mi?', 'Evet. Gözaltında ve tutuklulukta geçen süre cezadan indirilir (TCK m. 63).']],
       ilgili: ['ceza-artirim-indirim', 'ceza-zamanasimi', 'adli-para-cezasi'], dayanak: '5275 sayılı Kanun m. 105/A, 107, 108, geçici m. 6, 9, 10, 11 (7550 ve 7571 sayılı Kanun değişiklikleriyle); 3713 sayılı Kanun m. 17.',
     },
@@ -545,17 +546,6 @@
         return { sonuc: t ? ['Satıcıya ödenecek', kurus(m + k - t)] : v.yon === 'haric' ? ['KDV dahil toplam', kurus(m + k)] : ['KDV hariç tutar', m], bolumler: [{ satirlar: [satir('KDV hariç tutar', m), satir('KDV', k, 'arti', `%${v.oran}`), satir('KDV dahil toplam', kurus(m + k), 'ara'), ...(t ? [satir('Alıcının vergi dairesine ödeyeceği', t, 'arti', `${v.tev}/10 tevkifat`), satir('Satıcının beyan edeceği KDV', kurus(k - t))] : [])] }], notlar: t ? ['Tevkifat oranı işin türüne ve alıcıya göre değişir; oranı KDV Genel Uygulama Tebliğinden kontrol edin.'] : [] };
       },
       anlatim: '<h2>KDV dahil tutardan KDV nasıl ayrılır?</h2><p>Yüzde 20 oranında dahil tutar 1,20 sayısına bölünür. 12.000 TL dahil tutarın 10.000 TL tutarı matrah, 2.000 TL tutarı KDV olur.</p>', sss: [['Avukatlık hizmetinde KDV oranı kaç?', 'Genel oran olan yüzde 20 uygulanır.']], ilgili: ['serbest-meslek-makbuzu', 'isyeri-kira-stopaji', 'tutari-yaziya-cevirme'], dayanak: '3065 sayılı KDV Kanunu m. 9, 28; KDV Genel Uygulama Tebliği.',
-    },
-    {
-      slug: 'tc-iban-dogrulama', yilsiz: true, kayitsiz: true, sekme: 'T.C. ve IBAN kontrolü', baslik: 'T.C. kimlik, vergi no ve IBAN kontrolü', soru: 'Numarada yazım hatası var mı', anahtar: 'tc kimlik no doğrulama iban sorgulama vergi numarası vkn kontrol', meta: 'T.C. kimlik numarası, vergi numarası ve IBAN\'da yazım hatası olup olmadığını kontrol edin. Numara cihazınızdan çıkmaz.',
-      giris: 'Takip talebine veya dilekçeye yazmadan önce numarada hata olup olmadığını gösterir. Numara cihazınızdan çıkmaz.',
-      alanlar: [{ id: 'no', ad: 'Numara', tip: 'metin', zorunlu: true, ipucu: 'Türünü kendisi anlar: 11 hane T.C. kimlik, 10 hane vergi numarası, TR ile başlayan IBAN.' }], bos: 'Numarayı yazın.',
-      hesapla(v) {
-        const r = numara(v.no);
-        if (!r) return { hata: 'T.C. kimlik numarası 11, vergi numarası 10 hanedir; IBAN TR ile başlar.' };
-        return { sonuc: [r.tur, r.gecerli ? 'Yazım doğru' : 'Numara hatalı'], bolumler: [{ satirlar: r.ek ? [satir(r.gecerli ? 'Banka' : 'Uzunluk', r.ek)] : [] }], notlar: [r.gecerli ? 'Yalnızca kontrol haneleri denetlendi. Numaranın kime ait olduğu veya kullanımda olup olmadığı görülmez.' : 'Kontrol haneleri tutmuyor. Bir hane yanlış veya yer değiştirmiş olabilir.'] };
-      },
-      anlatim: '<h2>Neyi kontrol eder?</h2><p>Bu numaraların son haneleri, diğer hanelerden hesaplanan kontrol haneleridir. Bir hane yanlış yazılırsa hesap çoğu zaman tutmaz ve hata yakalanır.</p>', sss: [['Numara bir yere gönderiliyor mu?', 'Hayır. Kontrol tarayıcınızda yapılır. Bu aracın sonucu hesabınıza da kaydedilmez.']], ilgili: ['icra-takibi-masrafi', 'udf-acma', 'tutari-yaziya-cevirme'], dayanak: 'ISO 13616 (IBAN) ve kimlik ile vergi numarasındaki kontrol hanesi kuralları.',
     },
   );
 })();

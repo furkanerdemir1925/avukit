@@ -77,9 +77,9 @@
         if (n) notlar.push('Tüketicinin açtığı davalar gibi harçtan muaf işlerde bu tutarlar alınmaz.');
         if (eskiHarc()) notlar.unshift(`Harç tutarları ${tarih(O.dava.bitis)} gününe kadar geçerliydi. Yeni yılın tarifesi henüz girilmedi.`);
         return { sonuc: ['Dava açılırken yatırılacak', r.toplam], damga: eskiHarc() ? 'Eski tarife' : undefined, bolumler: [
-          { baslik: 'Dava açılırken', satirlar: [satir('Başvurma harcı', r.basvurma), satir(n ? 'Peşin karar harcı' : 'Maktu karar harcı', r.pesin, 'arti', n ? (v.cismani ? 'yirmide bir' : 'dörtte bir') : ''),
+          { baslik: 'Dava açılırken', satirlar: [satir('Başvurma harcı', r.basvurma, 'arti', 'her davada bir kez'), satir(n ? 'Peşin karar harcı' : 'Maktu karar harcı', r.pesin, 'arti', n ? (v.cismani ? 'son harcın yirmide biri, baştan yatırılır' : 'son harcın dörtte biri, baştan yatırılır') : ''),
             ...(v.avukat ? [satir('Vekâletname suret harcı', r.suret), satir('Vekâlet pulu', r.pul)] : []), satir('Toplam', r.toplam, 'ara')] },
-          ...(n ? [{ baslik: 'Davanın tamamı kabul edilirse', satirlar: [satir('Karar ve ilam harcı', r.karar, 'arti', `binde ${new Intl.NumberFormat('tr-TR').format(O.dava.nispiOran * 1000)}`), satir('Peşin yatırılan', r.pesin, 'eksi'), satir('Kalan harç', r.kalan, 'ara')] }] : []),
+          ...(n ? [{ baslik: 'Davanın tamamı kabul edilirse', satirlar: [satir('Karar ve ilam harcı', r.karar, 'arti', `kaybeden öder, binde ${new Intl.NumberFormat('tr-TR').format(O.dava.nispiOran * 1000)}`), satir('Peşin yatırılan', r.pesin, 'eksi'), satir('Kalan harç', r.kalan, 'ara')] }] : []),
         ], notlar };
       },
       anlatim: () => `
@@ -203,13 +203,13 @@
   }).forEach(([s, a]) => { globalThis.ARACLAR.find((t) => t.slug === s).anahtar = a; });
 
   const KATEGORILER = [
-    { id: 'dava', ad: 'Dava ve süre', renk: 'lila', araclar: ['sure-hesaplama', 'dava-harci-hesaplama', 'avukatlik-ucreti', 'istinaf-temyiz-siniri', 'arabuluculuk-ucreti', 'kismen-kabul', 'islah-harci', 'zamanasimi-hesaplama', 'tarih-hesaplama'] },
-    { id: 'ceza', ad: 'Ceza ve infaz', renk: 'turuncu', araclar: ['infaz-hesaplama', 'ceza-artirim-indirim', 'ceza-zamanasimi', 'adli-para-cezasi'] },
-    { id: 'is', ad: 'İş hukuku', renk: 'yesil', araclar: ['kidem-ihbar-tazminati', 'fazla-mesai-ucreti', 'yillik-izin', 'ise-iade-tazminati', 'issizlik-maasi', 'dogum-izni', 'rapor-parasi', 'brut-net-maas'] },
-    { id: 'icra', ad: 'İcra ve alacak', renk: 'mavi', araclar: ['icra-takibi-masrafi', 'faiz-hesaplama', 'maas-haczi', 'cek-ibraz-suresi', 'gecikme-zammi'] },
+    { id: 'is', ad: 'İş ve maaş', renk: 'yesil', araclar: ['kidem-ihbar-tazminati', 'brut-net-maas', 'issizlik-maasi', 'fazla-mesai-ucreti', 'yillik-izin', 'ise-iade-tazminati', 'rapor-parasi', 'dogum-izni'] },
     { id: 'kira', ad: 'Kira ve taşınmaz', renk: 'pembe', araclar: ['kira-artisi', 'tahliye-suresi', 'tapu-harci', 'kira-geliri-vergisi', 'isyeri-kira-stopaji'] },
     { id: 'miras', ad: 'Aile ve miras', renk: 'turkuaz', araclar: ['miras-payi', 'veraset-intikal-vergisi', 'katilma-alacagi', 'nafaka-artisi'] },
-    { id: 'belge', ad: 'Belge ve büro', renk: 'sari', araclar: ['udf-acma', 'tutari-yaziya-cevirme', 'serbest-meslek-makbuzu', 'kdv-hesaplama', 'damga-vergisi', 'yas-hesaplama', 'tc-iban-dogrulama'] },
+    { id: 'icra', ad: 'İcra ve alacak', renk: 'mavi', araclar: ['icra-takibi-masrafi', 'faiz-hesaplama', 'maas-haczi', 'cek-ibraz-suresi', 'gecikme-zammi'] },
+    { id: 'dava', ad: 'Dava ve süre', renk: 'lila', araclar: ['sure-hesaplama', 'dava-harci-hesaplama', 'avukatlik-ucreti', 'istinaf-temyiz-siniri', 'arabuluculuk-ucreti', 'kismen-kabul', 'islah-harci', 'zamanasimi-hesaplama', 'tarih-hesaplama'] },
+    { id: 'ceza', ad: 'Ceza ve infaz', renk: 'turuncu', araclar: ['infaz-hesaplama', 'ceza-artirim-indirim', 'ceza-zamanasimi', 'adli-para-cezasi'] },
+    { id: 'belge', ad: 'Belge ve vergi', renk: 'sari', araclar: ['udf-acma', 'tutari-yaziya-cevirme', 'serbest-meslek-makbuzu', 'kdv-hesaplama', 'damga-vergisi', 'yas-hesaplama'] },
   ];
   for (const k of KATEGORILER) for (const s of k.araclar) globalThis.ARACLAR.find((t) => t.slug === s).kategori = k;
   globalThis.KATEGORILER = KATEGORILER;
